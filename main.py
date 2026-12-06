@@ -1,3 +1,6 @@
+import os
+from flask import Flask
+import threading
 import asyncio
 import io
 import re
@@ -16,7 +19,7 @@ from telegram.request import HTTPXRequest
 
 # ==================== CONFIGURATION SECTION  ====================
 
-BOT_TOKEN = "8690645808:AAGR9W5KzsKk14xCsYYZ8aeNkIXux_75jdo"
+BOT_TOKEN = os.environ.get("BOT_TOKEN")
 ADMINS = [8216085439]
 
 # ডাটা ফাইল নির্দেশিকা
@@ -1421,7 +1424,11 @@ def main():
     app.add_handler(CallbackQueryHandler(button_callback))
     app.add_handler(MessageHandler(filters.TEXT & (~filters.COMMAND), handle_message))
 
-    print("🚀 BOT RUNNING WITH FULL FEATURES...")
+        flask_app = Flask(__name__)
+    @flask_app.route('/')
+    def home():
+        return "Bot is Running!"
+    threading.Thread(target=lambda: flask_app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))).start()
     app.run_polling(allowed_updates=Update.ALL_TYPES, drop_pending_updates=True)
 
 if __name__ == '__main__':
