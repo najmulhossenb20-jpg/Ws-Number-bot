@@ -19,8 +19,8 @@ from telegram.request import HTTPXRequest
 
 # ==================== CONFIGURATION SECTION  ====================
 
-BOT_TOKEN = os.environ.get("BOT_TOKEN")
-ADMINS = [8216085439]
+BOT_TOKEN = os.environ.get("9158263435:AAHvFx_oRkVuWaFC4tdamKBH4OF8Vb-XUaY")
+ADMINS = [6443964872]
 
 # ডাটা ফাইল নির্দেশিকা
 USER_DATA_FILE = "users.json"
