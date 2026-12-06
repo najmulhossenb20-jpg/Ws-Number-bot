@@ -1424,7 +1424,7 @@ def main():
     app.add_handler(CallbackQueryHandler(button_callback))
     app.add_handler(MessageHandler(filters.TEXT & (~filters.COMMAND), handle_message))
 
-        flask_app = Flask(__name__)
+flask_app = Flask(__name__)
     @flask_app.route('/')
     def home():
         return "Bot is Running!"
